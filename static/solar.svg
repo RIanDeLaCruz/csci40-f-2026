@@ -1,0 +1,57 @@
+<svg viewBox="0 0 200 200"
+     xmlns="http://www.w3.org/2000/svg">
+    <!-- Orbit path guides (static) -->
+  <circle cx="100" cy="100" r="40"
+    fill="none" stroke="#1e1e1e"
+    stroke-dasharray="4 4"/>
+  <circle cx="100" cy="100" r="70"
+    fill="none" stroke="#1e1e1e"
+    stroke-dasharray="4 4"/>
+<!-- Sun with pulsing r and colour -->
+<circle id="sun" cx="100" cy="100"
+  r="14" fill="#e05c7a">
+  <animate attributeName="r"
+    values="12;16;12" dur="2s"
+    repeatCount="indefinite"/>
+  <!-- Bonus: colour shift -->
+  <animate attributeName="fill"
+    values="#e05c7a;#f5c842;#e05c7a"
+    dur="2s" repeatCount="indefinite"/>
+</circle>
+
+<!-- Inner orbit — clockwise 4s -->
+<g id="orbit1">
+  <animateTransform
+    attributeName="transform"
+    type="rotate"
+    from="0 100 100"
+    to="360 100 100"
+    dur="4s"
+    repeatCount="indefinite"/>
+  <circle cx="140" cy="100"
+    r="6" fill="#a8e063"/>
+</g>
+
+<!-- Outer orbit — counter-clockwise 9s -->
+<g id="orbit2">
+  <animateTransform
+    attributeName="transform"
+    type="rotate"
+    from="0 100 100"
+    to="-360 100 100"
+    dur="9s"
+    repeatCount="indefinite"/>
+  <circle cx="170" cy="100"
+    r="9" fill="#61afef"/>
+  <circle cx="184" cy="100"
+    r="3" fill="#8888aa">
+    <animateTransform
+    attributeName="transform"
+    type="rotate"
+    from="0 170 100"
+    to="-360 170 100"
+    dur="2s"
+    repeatCount="indefinite"/>
+  </circle>
+</g>
+</svg>

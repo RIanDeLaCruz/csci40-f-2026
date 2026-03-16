@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+  <img src="{% static 'solar.svg' %}">
+  <h1>Task list</h1>
+  <ul>
+    {% for task in task_list %}
+      <li>
+        <a href="{{ task.get_absolute_url }}">
+          {{ task }}
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+
+  <form method="POST">
+    {% csrf_token %}
+    {{ form }}
+    <input type="submit" name="submit" value="Save Form">
+  </form>
+{% endblock %}
